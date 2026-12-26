@@ -363,7 +363,7 @@ fn cred_from_credential(credential: &mut CREDENTIALW) -> Cred {
 }
 
 /// A password extractor for use with [extract_from_credential].
-pub fn extract_password(credential: &CREDENTIALW) -> Result<String> {
+pub(crate) fn extract_password(credential: &CREDENTIALW) -> Result<String> {
     let blob = credential_blob(credential);
     if is_protected(blob) {
         return Err(Error::BadStoreFormat(
@@ -513,7 +513,7 @@ impl std::error::Error for WindowsErrorCode {
 }
 
 /// Map the last encountered Windows API error to a crate error with appropriate annotation.
-fn decode_error() -> Error {
+pub(crate) fn decode_error() -> Error {
     match unsafe { GetLastError() } {
         ERROR_NOT_FOUND => Error::NoEntry,
         ERROR_NO_SUCH_LOGON_SESSION => Error::NoStorageAccess(wrap(ERROR_NO_SUCH_LOGON_SESSION)),
